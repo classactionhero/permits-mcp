@@ -1,0 +1,10 @@
+{
+  "name": "permits",
+  "description": "Fleet canonical permit-history and inspection-status server. Live Chicago, NYC and Austin permits.",
+  "version": "1.0.0",
+  "mcpServers": {
+    "permits": {
+      "httpUrl": "https://permits-mcp.jzeichner.workers.dev/mcp"
+    }
+  }
+}
