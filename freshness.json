@@ -1,0 +1,56 @@
+{
+  "probed_at": "2026-12-28T22:40:59.353148+00:00",
+  "mode": "live-query worker; this probe is the freshness contract",
+  "datasets": [
+    {
+      "city": "chicago",
+      "domain": "data.cityofchicago.org",
+      "id": "ydr8-5enu",
+      "name": "Building Permits",
+      "count": 856169,
+      "max_date_field": "issue_date",
+      "max_date": "2026-12-27T00:00:00.000",
+      "ok": true
+    },
+    {
+      "city": "chicago",
+      "domain": "data.cityofchicago.org",
+      "id": "22u3-xenr",
+      "name": "Building Violations",
+      "count": 2041821,
+      "max_date_field": "violation_date",
+      "max_date": "2026-12-24T00:00:00.000",
+      "ok": true
+    },
+    {
+      "city": "nyc",
+      "domain": "data.cityofnewyork.us",
+      "id": "ipu4-2q9a",
+      "name": "DOB Permit Issuance",
+      "count": 3991979,
+      "max_date_field": "dobrundate",
+      "max_date": "2026-12-27T00:00:00.000",
+      "ok": true
+    },
+    {
+      "city": "nyc",
+      "domain": "data.cityofnewyork.us",
+      "id": "ic3t-wcy2",
+      "name": "DOB Job Application Filings",
+      "count": 3093497,
+      "max_date_field": "dobrundate",
+      "max_date": "2026-12-27T00:00:00.000",
+      "ok": true
+    },
+    {
+      "city": "austin",
+      "domain": "data.austintexas.gov",
+      "id": "3syk-w9eu",
+      "name": "Issued Construction Permits",
+      "count": 2391493,
+      "max_date_field": "issue_date",
+      "max_date": "2026-12-27T00:00:00.000",
+      "ok": true
+    }
+  ]
+}
