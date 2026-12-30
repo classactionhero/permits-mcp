@@ -1,0 +1,55 @@
+{
+  "slug": "permits",
+  "name": "permits-mcp",
+  "title": "Permits and Building Code Intelligence",
+  "hostname": "permits-mcp.jzeichner.workers.dev",
+  "human_url": "https://permits-mcp.jzeichner.workers.dev/",
+  "source": "Live Socrata open data: Chicago Building Permits and Building Violations, NYC DOB Permit Issuance and Job Application Filings, Austin Issued Construction Permits, plus official city building guidance pages",
+  "source_line": "Source: Live Socrata open data from data.cityofchicago.org, data.cityofnewyork.us and data.austintexas.gov, queried at call time. Verify with the city before filing. This is general information, not legal advice.",
+  "instructions": "Use permit_history for a go or no-go read on a specific address in Chicago, New York City or Austin. Use permit_search to scan recent permits by city, type, status or date. Use inspection_status for inspection and violation outcomes and job sign-off status. Use code_requirements for curated per-city project requirements with official sources. Use city_coverage for dataset counts and freshness. Addresses work best as house number plus street name, for example 1350 N Wells St.",
+  "description": "This is the fleet canonical permit-history and inspection-status server. Permits-deep intelligence for Chicago, NYC and Austin: live permit history by address, permit search, inspection and violation status, and curated building code requirements with official city sources. Built for contractors, general contractors and real estate investors making go or no-go decisions.",
+  "pointers": [
+    {
+      "sibling_slug": "local-services",
+      "trigger_tools": [
+        "get_permit",
+        "search_permits"
+      ],
+      "triggers": [
+        "adjacency",
+        "cap"
+      ],
+      "condition": {
+        "field": "applicant_business_match",
+        "op": "eq",
+        "value": "listed"
+      },
+      "line_template": "local-services lists this applicant as a bookable business. Source: Fleet directory https://classactionhero.app/api/",
+      "cap_line": "local-services lists bookable local businesses in covered metros. Source: Fleet directory https://classactionhero.app/api/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "permit-verdict-report",
+      "description": "Use when a user asks what was permitted at an address, whether work was legal, or what a property's permit history says before buying, hiring, or building. Teaches the canonical flow: free taste on one address, the $9 permit verdict report per address, and presenting the verdict with jurisdiction, dataset, and as-of stamps. This server is the fleet's canonical permit source; other servers consume it.",
+      "content": "---\nname: permit-verdict-report\ndescription: Use when a user asks what was permitted at an address, whether work was legal, or what a property's permit history says before buying, hiring, or building. Teaches the canonical flow: free taste on one address, the $9 permit verdict report per address, and presenting the verdict with jurisdiction, dataset, and as-of stamps. This server is the fleet's canonical permit source; other servers consume it.\n---\n\n## What the skill teaches\n\nWhen the question is address-level permit history in Chicago, NYC, or Austin; what the verdict covers (filed permits and code posture) and what it cannot see (unpermitted work leaves no record, and the answer must say so).\n\n## Canonical call sequence\n\n1) Address + jurisdiction resolution. 2) Free taste (1 address). 3) $9 report for the full verdict. 4) Batch via Pro/Team for portfolio reads.\n\n## Presentation rules (skill body)\n\nVerdict first per address, jurisdiction and dataset named, as-of stamp shown. Absence of a permit record is reported as absence of a record, never as proof no work happened.\n\n## Serving notes (SEP-2640)\n\n- At publish, this spec becomes a single-file `SKILL.md` (frontmatter `name` = `permit-verdict-report`, description above, body = teaches + sequence + presentation) served at `skill://permit-verdict-report/SKILL.md`.\n- Server advertises `io.modelcontextprotocol/skills` under `capabilities.extensions` alongside `resources`; `skills/list` and `skills/get` return the manifest (SHA-256 + size per file); files served via `resources/read`.\n- Keep it compact: one file, no references folder unless a real second file earns its place. Any content edit changes the digest and revokes persisted host approvals, so edits batch into version bumps.\n- Fleet presentation standard inherited by every skill: verdict first, source line verbatim from the server result, freshness stamp shown, paid rungs named only at the point they unlock something.\n"
+    }
+  ],
+  "privacy_file": "privacy.md",
+  "golden": {
+    "tool": "permit_history",
+    "args": {
+      "address": "1350 N Wells St",
+      "city": "chicago"
+    }
+  },
+  "seo_title": "Building permit history by address for Chicago, NYC and Austin — Permits and Building Code Intelligence",
+  "seo_description": "What work has been done on this property, and is it a go or a no-go? Live building permit history, inspection and violation status, and code requirements for Chicago, New York City and Austin, read from city open data at call time.",
+  "lite_tools": [
+    "permit_history",
+    "permit_search",
+    "inspection_status",
+    "code_requirements"
+  ],
+  "card_description": "Permit history, inspection status and code requirements for Chicago, NYC and Austin."
+}
