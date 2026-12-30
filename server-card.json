@@ -1,0 +1,134 @@
+{
+  "name": "permits-mcp",
+  "version": "1.0.0",
+  "displayName": "Permits and Building Code Intelligence",
+  "description": "Use permit_history for a go or no-go read on a specific address in Chicago, New York City or Austin. Use permit_search to scan recent permits by city, type, status or date. Use inspection_status for inspection and violation outcomes and job sign-off status. Use code_requirements for curated per-city",
+  "url": "https://permits-mcp.jzeichner.workers.dev/mcp",
+  "transport": "streamable-http",
+  "tools": [
+    {
+      "name": "permit_history",
+      "description": "Call this first for a go or no-go read on a property. Returns a verdict line with the permit count and most recent activity, then normalized recent permits with type, status, issue date, cost and contractor where the city publishes it. Covers Chicago, New York City and Austin from live Socrata permit datasets. Example: permit_history with city chicago and address 1350 N Wells St.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City: chicago, nyc or austin."
+          },
+          "address": {
+            "type": "string",
+            "description": "Street address or street fragment, house number plus street name works best."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max permits to return, default 15, max 50."
+          }
+        },
+        "required": [
+          "city",
+          "address"
+        ]
+      }
+    },
+    {
+      "name": "permit_search",
+      "description": "Scans recent permits in one city with optional filters for permit or work type text, status, an issued-since date, and a business or applicant name fragment. Name search support by city: Chicago matches any permit contact name field including applicant and contractor contacts; Austin matches contractor company, contractor full name, applicant name and applicant organization; New York City matches permittee business and permittee name on the permit issuance record (applicant names for NYC live in",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City: chicago, nyc or austin."
+          },
+          "permit_type": {
+            "type": "string",
+            "description": "Free text matched against permit and work type fields."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status text matched against the city status field, for example ACTIVE, ISSUED or Active."
+          },
+          "name": {
+            "type": "string",
+            "description": "Business, contractor or applicant name fragment. Chicago: any contact name field. Austin: contractor company, contractor name, applicant name or organization. NYC: permittee business or name on the permit record."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only permits issued on or after this date, YYYY-MM-DD. Not supported for NYC issuance dates, which are text in the source."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max rows, default 20, max 50."
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "name": "inspection_status",
+      "description": "Returns the latest inspection-side status for an address or permit number. Chicago reads the live Building Violations dataset, which carries inspection status, category and violation outcomes. NYC reads DOB job filings for job status and sign-off. Austin reads current permit status, since Austin publishes status on the permit record itself. Example: inspection_status with city chicago and address 1445 W Taylor St.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City: chicago, nyc or austin."
+          },
+          "address": {
+            "type": "string",
+            "description": "Street address, house number plus street name."
+          },
+          "permit_number": {
+            "type": "string",
+            "description": "Optional permit or job number to look up instead of an address."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max rows, default 15, max 50."
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "name": "code_requirements",
+      "description": "Returns curated permit and code requirements for a project type in one city, baked from official city building pages, each result carrying its official source URL and a verify-with-the-city legal framing. Project types: deck, fence, water_heater, roof, adu. Use before quoting a permit path to a client or underwriting a project. Example: code_requirements with city chicago and project_type deck.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City: chicago, nyc or austin."
+          },
+          "project_type": {
+            "type": "string",
+            "description": "Project type: deck, fence, water_heater, roof or adu. Aliases like water heater and accessory dwelling unit are accepted."
+          }
+        },
+        "required": [
+          "city",
+          "project_type"
+        ]
+      }
+    },
+    {
+      "name": "city_coverage",
+      "description": "Returns every covered city with its live Socrata datasets, live row counts fetched at call time. Use it to confirm coverage and freshness before relying on a permit_history or inspection_status answer for a money decision. Example: city_coverage with no arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "Optional: limit to chicago, nyc or austin."
+          }
+        }
+      }
+    }
+  ],
+  "homepage": "https://permits-mcp.jzeichner.workers.dev/"
+}
