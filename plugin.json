@@ -1,0 +1,6 @@
+{
+  "name": "permits",
+  "version": "1.0.0",
+  "description": "Fleet canonical permit-history and inspection-status server. Live Chicago, NYC and Austin permits.",
+  "mcpServers": "./mcp.json"
+}
