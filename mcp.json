@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "permits": {
+      "url": "https://permits-mcp.jzeichner.workers.dev/mcp",
+      "type": "streamable-http"
+    }
+  }
+}
