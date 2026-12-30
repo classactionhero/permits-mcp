@@ -41,6 +41,6 @@ decision, not the API call.
 
 - No charge for the legal framing, ever. Every code_requirements
   answer stays complete and sourced at every tier.
-- permit_history's $9 report gate is live (approved by Jordan
+- permit_history's $9 report gate is live (approved by the owner
   2026-12-30). The remaining prices are staged offers, not live
-  billing, until Jordan approves turning on their paid tiers.
+  billing, until the owner approves turning on their paid tiers.
