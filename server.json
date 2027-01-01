@@ -1,16 +1,16 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Check a building permit's history, inspection status and code requirements before you buy, build or bid \u2014 Chicago, NYC, Austin, SF.",
   "name": "app.classactionhero/permits",
-  "description": "Permit history, inspection status and code requirements for Chicago, NYC and Austin.",
-  "title": "Permits and Building Code Intelligence",
-  "version": "1.0.2",
-  "websiteUrl": "https://permits-mcp.jzeichner.workers.dev/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://permits-mcp.jzeichner.workers.dev/mcp"
     }
   ],
+  "title": "Permits and Building Code Intelligence",
+  "version": "1.1.2",
+  "websiteUrl": "https://permits-mcp.jzeichner.workers.dev/",
   "repository": {
     "url": "https://github.com/classactionhero/permits-mcp",
     "source": "github"
