@@ -1,0 +1,15 @@
+# mcpize.yaml — MCPize pricing sync for this server's MCPize listing.
+# The server itself is a bring-your-own-endpoint listing (it runs on Cloudflare
+# Workers, not on MCPize hosting); this file exists so the pricing set in the
+# MCPize dashboard on 2026-12-31 is also on record in the repo and a future
+# redeploy cannot silently drop it. The dashboard is the source of truth at
+# runtime. Schema: https://mcpize.com/case/mcpize-yaml
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xE4e8B8B7458413ffB5fE724575205099dfF8A041"
+  asset: usdc
+  tools:
+    - name: permit_history
+      price: "9.00"
+      description: "Go or no-go read on a property: permit count, most recent activity, and normalized recent permits with type, status, issue date and cost."
