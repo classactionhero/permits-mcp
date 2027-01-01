@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Check a building permit's history, inspection status and code requirements before you buy, build or bid \u2014 Chicago, NYC, Austin, SF.",
+  "description": "Check a building permit's history, inspection status and requirements. Chicago, NYC, Austin, SF.",
   "name": "app.classactionhero/permits",
   "remotes": [
     {
